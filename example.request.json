@@ -1,0 +1,6 @@
+{
+  "database": "C:\\Users\\YOUR_USER\\Passwords.kdbx",
+  "actions": [
+    { "op": "ls", "path": "/" }
+  ]
+}

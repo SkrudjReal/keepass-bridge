@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+dist/
+artifacts/
+*.kdbx
+*.keyx
+*.csv
+request.local.json
+result.local.json
+*.user
