@@ -9,9 +9,9 @@ try {
     $script=Invoke-RestMethod 'https://raw.githubusercontent.com/SkrudjReal/keepass-bridge/main/install.ps1'
     & ([scriptblock]::Create($script)) -InstallRoot $installRoot
     $state=Get-Content -LiteralPath (Join-Path $installRoot 'current.json') -Raw | ConvertFrom-Json
-    if($state.version -ne 'v0.1.0' -or @($state.skills).Count -ne 3){throw 'Remote installation manifest mismatch'}
+    if($state.version -ne 'v0.1.1' -or @($state.skills).Count -ne 3){throw 'Remote installation manifest mismatch'}
     $info=& $state.executable --version
-    if($LASTEXITCODE -ne 0 -or $info -ne 'KeePassBridge 0.1.0'){throw 'Remote executable failed'}
+    if($LASTEXITCODE -ne 0 -or $info -ne 'KeePassBridge 0.1.1'){throw 'Remote executable failed'}
     $request=Join-Path $tempDir 'request.json'
     @{database='C:\Users\Example\Passwords.kdbx';actions=@(@{op='ls';path='/'})} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $request
     foreach($skill in $state.skills){

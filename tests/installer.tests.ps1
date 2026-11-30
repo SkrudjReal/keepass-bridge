@@ -30,6 +30,11 @@ try {
     }
     $payload=Join-Path $tempDir 'payload'
     Check 'release archive expands within its destination' { Expand-BridgeArchive $archive $payload }
+    Check 'bundled runtime licenses and third-party notices are included' {
+        foreach($notice in @('app\third-party\Microsoft.NETCore.App\LICENSE.TXT','app\third-party\Microsoft.NETCore.App\THIRD-PARTY-NOTICES.TXT','app\third-party\Microsoft.WindowsDesktop.App\LICENSE')) {
+            if(-not(Test-Path -LiteralPath (Join-Path $payload $notice))){throw 'Runtime notice missing'}
+        }
+    }
     Check 'malicious archive path is rejected before extraction' {
         $evil=Join-Path $tempDir 'evil.zip'
         $zip=[IO.Compression.ZipFile]::Open($evil,[IO.Compression.ZipArchiveMode]::Create)
@@ -41,10 +46,10 @@ try {
     $homeDir=Join-Path $tempDir 'profile'
     $skills=@(Get-BridgeSkillPaths @('Codex','Claude','Antigravity') $homeDir)
     Check 'standalone program and all skills install in isolated directories' {
-        $state=Install-BridgePayload $payload $root 'v0.1.0' $skills
+        $state=Install-BridgePayload $payload $root 'v0.1.1' $skills
         foreach($skill in $skills){if(-not(Test-Path -LiteralPath (Join-Path $skill 'references\security.md'))){throw 'Skill reference missing'}}
         $info=& $state.executable --version
-        if($LASTEXITCODE -ne 0 -or $info -ne 'KeePassBridge 0.1.0'){throw 'Program smoke test failed'}
+        if($LASTEXITCODE -ne 0 -or $info -ne 'KeePassBridge 0.1.1'){throw 'Program smoke test failed'}
     }
     Check 'installed helper resolves custom application root' {
         $request=Join-Path $tempDir 'request.json'
@@ -54,14 +59,14 @@ try {
     }
     Check 'update backs up user-customized skill contents' {
         $marker=Join-Path $skills[0] 'custom-note.txt'; 'keep me' | Set-Content -LiteralPath $marker
-        $state=Install-BridgePayload $payload $root 'v0.1.0' $skills
+        $state=Install-BridgePayload $payload $root 'v0.1.1' $skills
         if(-not(Test-Path -LiteralPath (Join-Path $state.backup 'skill-0\custom-note.txt'))){throw 'Existing skill not backed up'}
     }
     Check 'failed update preserves prior manifest and installation' {
         $before=Get-Content -LiteralPath (Join-Path $root 'current.json') -Raw
-        Must-Fail { Install-BridgePayload $payload $root 'v0.1.1' $skills }
+        Must-Fail { Install-BridgePayload $payload $root 'v99.0.0' $skills }
         $after=Get-Content -LiteralPath (Join-Path $root 'current.json') -Raw
-        if($before -ne $after -or -not(Test-Path -LiteralPath (Join-Path $root 'versions\v0.1.0\KeePassBridge.exe'))){throw 'Rollback failed'}
+        if($before -ne $after -or -not(Test-Path -LiteralPath (Join-Path $root 'versions\v0.1.1\KeePassBridge.exe'))){throw 'Rollback failed'}
     }
     Check 'uninstall removes only installer-owned app and skill files' {
         $oldProfile=$env:USERPROFILE

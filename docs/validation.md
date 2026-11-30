@@ -14,7 +14,7 @@ Environment: Windows x64, .NET SDK 10.0.115, .NET Runtime 10.0.15, KeePassXC CLI
 - [x] Entry rename/move preserve the synthetic entry password.
 - [x] Release win-x64 framework-dependent publication succeeded.
 - [x] Self-contained Windows x64 package built and version smoke test passed, including the bundled .NET runtime.
-- [x] 11 installer tests passed under Windows PowerShell 5.1: checksum success/tampering, ZIP extraction/traversal, all three agent paths, installed helper discovery, upgrade backups, failed upgrade rollback and scoped uninstall.
+- [x] 12 installer tests passed under Windows PowerShell 5.1: checksum success/tampering, ZIP extraction/traversal, bundled runtime notices, all three agent paths, installed helper discovery, upgrade backups, failed upgrade rollback and scoped uninstall.
 - [x] Published `--validate` and usage commands ran successfully.
 - [x] Skill validator passed; repository text was checked for the real secrets and account identifiers used earlier in this chat (none found).
 - [x] Manual `dist\KeePassBridge.exe --prompt-test` attempted with public dummy credentials. **FAILED** after submission: `stage=unpack-size`, `windowsCode=775` (`ERROR_NOT_CAPABLE`). No actual database was opened. The target provider's protected credential context cannot be decrypted by this user process.

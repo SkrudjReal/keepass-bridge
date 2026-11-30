@@ -1,7 +1,7 @@
 # Requires Windows PowerShell 5.1+ or PowerShell 7 on Windows.
 [CmdletBinding()]
 param(
-    [ValidatePattern('^v\d+\.\d+\.\d+$')][string]$Version = 'v0.1.0',
+    [ValidatePattern('^v\d+\.\d+\.\d+$')][string]$Version = 'v0.1.1',
     [ValidateSet('Codex','Claude','Antigravity','None')][string[]]$Agents = @('Codex','Claude','Antigravity'),
     [string]$InstallRoot = (Join-Path $env:LOCALAPPDATA 'Programs\KeePassBridge')
 )

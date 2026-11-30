@@ -14,7 +14,7 @@ Then run from normal **64-bit Windows PowerShell** (no elevation):
 powershell -NoProfile -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/SkrudjReal/keepass-bridge/main/install.ps1 | iex"
 ```
 
-The bootstrap defaults to release `v0.1.0`. It downloads the ZIP and checksums over HTTPS, validates SHA-256, rejects ZIP traversal/links, installs the self-contained app, checks its version, and installs the skill for all three agents. It neither opens a database nor requests a password. `ExecutionPolicy Bypass` applies to this PowerShell process; it does not permanently change system policy.
+The bootstrap defaults to release `v0.1.1`. It downloads the ZIP and checksums over HTTPS, validates SHA-256, rejects ZIP traversal/links, installs the self-contained app, checks its version, and installs the skill for all three agents. It neither opens a database nor requests a password. `ExecutionPolicy Bypass` applies to this PowerShell process; it does not permanently change system policy.
 
 The script runs code from this GitHub repository, so inspect it if you do not already trust the publisher. SHA-256 from the same release is an integrity check, not independent authentication or code signing.
 
@@ -34,7 +34,7 @@ From PowerShell, select multiple agents or only the app:
 .\install-keepass-bridge.ps1 -Agents Claude -InstallRoot 'D:\Tools\KeePassBridge'
 ```
 
-Default app location: `%LOCALAPPDATA%\Programs\KeePassBridge\versions\v0.1.0`. The `current.json` manifest records the active executable. Each installed skill gets a small locator containing the installation root, with no database paths or secrets. PATH and agent configuration files are not changed.
+Default app location: `%LOCALAPPDATA%\Programs\KeePassBridge\versions\v0.1.1`. The `current.json` manifest records the active executable. Each installed skill gets a small locator containing the installation root, with no database paths or secrets. PATH and agent configuration files are not changed.
 
 The native Windows skill locations are:
 
@@ -84,7 +84,7 @@ Requires the .NET 10 SDK and KeePassXC CLI in the standard location:
 git clone https://github.com/SkrudjReal/keepass-bridge.git
 cd keepass-bridge
 .\scripts\build.ps1
-.\scripts\package.ps1 -Version v0.1.0
+.\scripts\package.ps1 -Version v0.1.1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\installer.tests.ps1
 ```
 
